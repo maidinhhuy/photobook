@@ -1,0 +1,325 @@
+.photo-grid-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #8B4513 0%, #DEB887 30%, #F5DEB3 100%);
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  padding: 40px;
+  background: #FFFFFF;
+  border-radius: 2px;
+  border: none;
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.1),
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    0 1px 0 rgba(255, 255, 255, 1);
+  position: relative;
+  margin: 20px;
+  width: 100%;
+  max-width: 1200px;
+  
+  /* Paper texture */
+  background-image: 
+    radial-gradient(circle at 100% 50%, transparent 20%, rgba(255,255,255,0.3) 21%, rgba(255,255,255,0.3) 34%, transparent 35%, transparent),
+    linear-gradient(0deg, rgba(0,0,0,0.02) 50%, transparent 50%);
+  
+  /* Slight paper curl effect */
+  transform: perspective(1000px) rotateX(1deg);
+}
+
+/* Remove diary binding holes */
+
+/* Paper corner fold effect */
+.photo-grid::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(-45deg, transparent 46%, rgba(0,0,0,0.05) 50%, rgba(0,0,0,0.02) 100%);
+  border-radius: 0 2px 0 0;
+  z-index: 1;
+}
+
+/* Paper shadow under fold */
+.photo-grid::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  right: 5px;
+  width: 10px;
+  height: 10px;
+  background: rgba(0,0,0,0.05);
+  border-radius: 50%;
+  filter: blur(2px);
+  z-index: 0;
+}
+
+.photo-item {
+  cursor: pointer;
+  border-radius: 3px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+  position: relative;
+  transform: rotate(-0.2deg);
+  padding: 8px 8px 40px 8px;
+}
+
+.photo-item:nth-child(even) {
+  transform: rotate(0.3deg);
+}
+
+.photo-item:nth-child(3n) {
+  transform: rotate(-0.4deg);
+}
+
+.photo-item:hover {
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow: 
+    0 8px 25px rgba(0, 0, 0, 0.12),
+    0 3px 10px rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+.photo-wrapper {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #f9f9f9;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.photo-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  border-radius: 1px;
+}
+
+.photo-item:hover .photo-wrapper img {
+  transform: scale(1.02);
+}
+
+.photo-overlay {
+  position: absolute;
+  bottom: -32px;
+  left: 8px;
+  right: 8px;
+  background: none;
+  padding: 0;
+  color: #333;
+  transform: none;
+  transition: none;
+}
+
+.photo-info {
+  text-align: center;
+  font-family: 'Arial', sans-serif;
+}
+
+.photo-info h3 {
+  margin: 6px 0 3px 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  line-height: 1.2;
+}
+
+.photo-info p {
+  margin: 0 0 3px 0;
+  font-size: 11px;
+  opacity: 0.7;
+  line-height: 1.1;
+  font-style: normal;
+  color: #666;
+}
+
+.photo-date {
+  font-size: 10px;
+  opacity: 0.5;
+  font-weight: 400;
+  color: #999;
+  font-family: 'Arial', sans-serif;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+  color: #666;
+  background: #FFFFFF;
+  border-radius: 2px;
+  border: none;
+  margin: 20px;
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.1),
+    0 8px 32px rgba(0, 0, 0, 0.08);
+  
+  /* Paper texture */
+  background-image: 
+    radial-gradient(circle at 100% 50%, transparent 20%, rgba(255,255,255,0.3) 21%, rgba(255,255,255,0.3) 34%, transparent 35%, transparent),
+    linear-gradient(0deg, rgba(0,0,0,0.02) 50%, transparent 50%);
+}
+
+.empty-icon {
+  margin-bottom: 24px;
+  opacity: 0.3;
+  color: #999;
+}
+
+.empty-state h2 {
+  margin: 0 0 12px 0;
+  font-size: 28px;
+  font-weight: 400;
+  font-family: 'Arial', sans-serif;
+  color: #333;
+}
+
+.empty-state p {
+  margin: 0 0 32px 0;
+  font-size: 16px;
+  opacity: 0.6;
+  max-width: 400px;
+  line-height: 1.5;
+  font-family: 'Arial', sans-serif;
+  color: #666;
+}
+
+.empty-state .btn-primary {
+  background: linear-gradient(135deg, #007BFF 0%, #0056B3 100%);
+  color: white;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 
+    0 2px 8px rgba(0, 123, 255, 0.3),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+  font-family: 'Arial', sans-serif;
+  font-weight: 500;
+  padding: 12px 24px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.empty-state .btn-primary:hover {
+  background: linear-gradient(135deg, #0056B3 0%, #007BFF 100%);
+  border-color: rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+  box-shadow: 
+    0 4px 12px rgba(0, 123, 255, 0.4),
+    0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 768px) {
+  .photo-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 30px 20px;
+    margin: 15px;
+    transform: none;
+  }
+  
+  .photo-grid::before,
+  .photo-grid::after {
+    display: none;
+  }
+  
+  .photo-item {
+    padding: 6px 6px 35px 6px;
+    transform: rotate(0deg);
+  }
+  
+  .photo-item:nth-child(even),
+  .photo-item:nth-child(3n) {
+    transform: rotate(0deg);
+  }
+  
+  .photo-item:hover {
+    transform: translateY(-2px);
+  }
+  
+  .photo-overlay {
+    bottom: -28px;
+    left: 6px;
+    right: 6px;
+  }
+  
+  .photo-info h3 {
+    font-size: 12px;
+  }
+  
+  .photo-info p {
+    font-size: 10px;
+  }
+  
+  .photo-date {
+    font-size: 9px;
+  }
+  
+  .empty-state {
+    padding: 60px 20px;
+    margin: 15px;
+  }
+  
+  .empty-state h2 {
+    font-size: 24px;
+  }
+  
+  .empty-state p {
+    font-size: 14px;
+  }
+}
+
+/* Tablet responsive */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .photo-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 22px;
+    padding: 35px 25px;
+  }
+  
+  .photo-item {
+    padding: 7px 7px 38px 7px;
+  }
+  
+  .photo-overlay {
+    bottom: -30px;
+    left: 7px;
+    right: 7px;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1025px) {
+  .photo-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 45px 35px;
+  }
+  
+  .photo-item {
+    padding: 10px 10px 45px 10px;
+  }
+  
+  .photo-overlay {
+    bottom: -35px;
+    left: 10px;
+    right: 10px;
+  }
+}
